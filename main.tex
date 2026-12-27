@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\title{Prime-Factor Isolation and Non-Periodicity of the BBP Modular Recurrence}
+\author{Stella Marie}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We record an elementary arithmetic property of the modular sequence
+$(y_n)_{n \ge 0} \subset [0, 1)$ associated with the Bailey--Borwein--Plouffe
+(BBP) series for $\pi$. Using exact resultants and Dirichlet's theorem on
+primes in arithmetic progressions, we show that every prime $q = 8n + 1 > 5$
+enters the reduced denominator of $y_n$ to the exact first power. As an
+immediate consequence, $(y_n)$ never remains inside any fixed rational lattice
+$\frac{1}{M}\mathbb{Z}$ and is never eventually periodic. We include exact
+verifications for the first four primes $q \equiv 1 \pmod{8}$ and isolate the
+real-analytic barrier separating this result from non-periodicity of the
+associated hexadecimal carry sequence $(d_n)$.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11A63, 11K16, 11Y60. \\
+\textbf{Keywords:} Bailey--Borwein--Plouffe formula, $q$-adic valuation,
+resultants, normality of $\pi$.
+
+\section{Setup}
+Recall the Bailey--Borwein--Plouffe (BBP) formula \cite{BBP1997}:
+\[
+  \pi = 4S_1 - 2S_4 - S_5 - S_6,
+  \qquad
+  S_r = \sum_{k=0}^{\infty} \frac{1}{16^k (8k + r)}.
+\]
+For each integer $n \ge 0$, splitting $16^n S_r$ at $k = n$ yields
+\[
+  16^n S_r
+  = \sum_{k=0}^{n} \frac{16^{n-k}}{8k + r} + T_{n,r},
+  \qquad
+  0 < T_{n,r}
+  = \sum_{m=1}^{\infty} \frac{1}{16^m (8n + 8m + r)}
+  < \frac{1}{15(8n + 8 + r)}.
+\]
+Define the modular BBP sequence $y_n \in [0, 1)$ by dropping the $O(1/n)$ tail
+terms and reducing each numerator modulo its denominator:
+\begin{align*}
+  y_n = \Bigg\{
+    &4 \sum_{k=0}^{n} \frac{16^{n-k} \bmod (8k+1)}{8k+1}
+    - 2 \sum_{k=0}^{n} \frac{16^{n-k} \bmod (8k+4)}{8k+4} \\
+    &- \sum_{k=0}^{n} \frac{16^{n-k} \bmod (8k+5)}{8k+5}
+    - \sum_{k=0}^{n} \frac{16^{n-k} \bmod (8k+6)}{8k+6}
+  \Bigg\},
+\end{align*}
+where $\{x\} = x - \lfloor x \rfloor$ denotes the fractional part. Then
+$\bigl\|\{16^n \pi\} - y_n\bigr\|_{\mathbb{R}/\mathbb{Z}} = O(1/n)$, and for
+every $n \ge 1$ the sequence obeys the recurrence
+\[
+  y_n = \{16 y_{n-1} + \Delta_n\},
+\]
+where the rational increment simplifies to
+\[
+  \Delta_n
+  = \frac{4}{8n+1} - \frac{2}{8n+4} - \frac{1}{8n+5} - \frac{1}{8n+6}
+  = \frac{P(n)}{Q(n)},
+\]
+with
+\[
+  P(n) = 120n^2 + 151n + 47,
+  \qquad
+  Q(n) = (2n + 1)(4n + 3)(8n + 1)(8n + 5).
+\]
+
+\section{Prime-Factor Isolation and Non-Periodicity}
+
+\begin{lemma}
+Let $n \ge 1$ be an integer such that $q = 8n + 1$ is a prime greater than
+$5$. Then the $q$-adic valuations of $\Delta_n$ and $y_n$ satisfy
+$v_q(\Delta_n) = -1$ and $v_q(y_n) = -1$.
+\end{lemma}
+
+\begin{proof}
+Since $\deg P = 2$, the resultant of $P(n)$ with each linear factor $an + b$
+of $Q(n)$ is $\operatorname{Res}(P, an + b) = a^2 P(-b/a)$:
+\begin{align*}
+  \operatorname{Res}(P, 2n + 1) &= 6, &
+  \operatorname{Res}(P, 4n + 3) &= 20, \\
+  \operatorname{Res}(P, 8n + 1) &= 1920, &
+  \operatorname{Res}(P, 8n + 5) &= -32.
+\end{align*}
+Any prime dividing both $P(n)$ and $Q(n)$ divides
+$\operatorname{lcm}(6, 20, 1920, 32) = 1920 = 2^7 \cdot 3 \cdot 5$. Because
+$q > 5$, we have $q \nmid P(n)$.
+
+Using $8n \equiv -1 \pmod{q}$, the remaining three factors of $Q(n)$ satisfy
+\[
+  4(2n + 1) = 8n + 4 \equiv 3,
+  \qquad
+  2(4n + 3) = 8n + 6 \equiv 5,
+  \qquad
+  8n + 5 \equiv 4 \pmod{q}.
+\]
+Since $q > 5$, none of $3, 4, 5$ vanishes modulo $q$. Hence $q$ divides $Q(n)$
+to the exact first power, giving $v_q(\Delta_n) = -1$.
+
+Finally, in the defining sum for $y_n$, every denominator with $0 \le k < n$
+satisfies $1 \le 8k + r \le 8n - 2 < q$, while for $k = n$ the terms with
+$r \in \{4, 5, 6\}$ have denominators $q + 3$, $q + 4$, and $q + 5$, none of
+which is divisible by $q > 5$. Only the term $\frac{4}{8n+1} = \frac{4}{q}$ has
+negative $q$-adic valuation. Because $q \nmid 4$ and subtracting an integer to
+take the fractional part preserves negative $q$-adic valuations, we conclude
+that $v_q(y_n) = -1$.
+\end{proof}
+
+\begin{theorem}
+For every positive integer $M$, there exist infinitely many integers $n \ge 1$
+such that $y_n \notin \frac{1}{M}\mathbb{Z}$. In particular, $(y_n)_{n \ge 0}$
+is not eventually periodic.
+\end{theorem}
+
+\begin{proof}
+By Dirichlet's theorem on primes in arithmetic progressions, there exist
+infinitely many primes $q \equiv 1 \pmod{8}$ with $q > \max(5, M)$. For each
+such prime, set $n = (q - 1)/8 \ge 1$. By the Lemma, $v_q(y_n) = -1$, whereas
+every element of $\frac{1}{M}\mathbb{Z}$ has non-negative $q$-adic valuation
+since $q > M$. Hence $y_n \notin \frac{1}{M}\mathbb{Z}$.
+
+If $(y_n)_{n \ge 0}$ were eventually periodic, its tail would take only
+finitely many rational values, all lying in $\frac{1}{M}\mathbb{Z}$ for a
+single common denominator $M \ge 1$, contradicting the first statement.
+\end{proof}
+
+\section{Numerical Verification}
+Table~\ref{tab:vq-check} evaluates $\Delta_n$ and $y_n$ exactly in
+$\mathbb{Q}$ for the first four primes $q \equiv 1 \pmod{8}$ exceeding $5$,
+confirming $v_q(\Delta_n) = v_q(y_n) = -1$ in each case.
+
+\begin{table}[ht]
+  \centering
+  \caption{Exact $q$-adic valuations at $n = (q - 1)/8$ for the first four primes $q \equiv 1 \pmod{8}$.}
+  \label{tab:vq-check}
+  \begin{tabular}{@{}rrrrr@{}}
+    \toprule
+    $q$ & $n = (q-1)/8$ & $v_q(\Delta_n)$ & $v_q(y_n)$ & $y_n$ (approx.) \\
+    \midrule
+    17 &  2 & $-1$ & $-1$ & $0.246372$ \\
+    41 &  5 & $-1$ & $-1$ & $0.657951$ \\
+    73 &  9 & $-1$ & $-1$ & $0.352160$ \\
+    89 & 11 & $-1$ & $-1$ & $0.189553$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{remark}
+Writing $d_n = \lfloor 16 y_{n-1} + \Delta_n \rfloor \in \{0, 1, \dots, 15\}$
+for the hexadecimal carry at step $n$ in the Bailey--Crandall framework
+\cite{BC2001}, backward iteration gives
+\[
+  y_n = \sum_{j=1}^{\infty} \frac{d_{n+j}}{16^j} - R_n,
+  \qquad
+  R_n = \sum_{j=1}^{\infty} \frac{\Delta_{n+j}}{16^j} = O\!\left(\frac{1}{n^2}\right).
+\]
+If $(d_n)$ were eventually periodic of period $T$, then
+$\sigma_n = \sum_{j=1}^{\infty} d_{n+j} 16^{-j}$ would belong to
+$\frac{1}{16^T - 1}\mathbb{Z}$ for all sufficiently large $n$. For
+$q = 8n + 1 > \max(5, 16^T - 1)$, the Lemma ensures $y_n \neq \sigma_n$, but
+clearing denominators against $D_{<n} = \operatorname{lcm}_{0 \le k < n} Q(k)$
+produces a trivial lower bound of order $(q D_{<n} (16^T - 1))^{-1}$, which
+decays exponentially in $n$ and therefore does not contradict
+$0 < R_n = O(1/n^2)$ without additional Diophantine or ergodic input.
+\end{remark}
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}
