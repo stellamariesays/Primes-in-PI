@@ -47,7 +47,7 @@ def main() -> None:
         n = (q - 1) // 8
         delta = Fraction(P(n), Q(n))
         y = y_n(n)
-        print(f"{q:>4} {n:>4} {v_q(delta):>13} {v_q(y):>9} {float(y):>14.6f}")
+        print(f"{q:>4} {n:>4} {v_q(delta, q):>13} {v_q(y, q):>9} {float(y):>14.6f}")
 
 
 if __name__ == "__main__":
